@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aqua-Agro</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+   <style>
+
+/* General Section */
+
+   body {
+    overflow-x: hidden;
+    margin: 0;
+    padding: 0;
+    line-height: 1.6;
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    background: linear-gradient(rgba(0, 0, 0, 0.75), rgba(45, 106, 79, 0.6)), 
+                url(Assets/Images/body.jpg);
+    background-attachment: fixed;
+    background-size: cover;
+    background-position: center;            
+   }
+   html , body {
+    overflow-x: hidden;
+    max-width: 100%;
+   }
+   .row {
+    margin-right: 0;
+    margin-left: 0;
+    }
+
+   /* NavBar Section */
+
+   .nav-sec .container-fluid {
+    background: linear-gradient(rgba(0, 0, 0, 0.75), rgba(45, 106, 79, 0.6)), 
+                url(Assets/Images/images.jfif);
+    background-size: cover;
+    padding: 10px 20px;
+    margin-bottom: -10px;
+    margin-top: -10px;
+    color: white;
+   }
+   .nav-sec .navbar-brand {
+    font-weight: 550;
+    font-size: 2rem;
+    color: white;
+    letter-spacing: 2px;
+   }
+   .nav-sec .navbar-brand:hover{
+    background: linear-gradient(125deg, rgb(92, 208, 253), rgb(43, 223, 43));
+    background-clip: text;
+    color: transparent;
+   }
+   .nav-sec .nav-link {
+    color: white;
+    margin-right: 10px;
+    font-size: 1.1rem;
+    letter-spacing: 1px;
+   }
+   .nav-sec .nav-link:hover {
+    color: blue;
+   }
+
+
+   /* Footer Section */
+
+.footer-sec {
+    background: linear-gradient(rgba(0, 0, 0, 0.75), rgba(45, 106, 79, 0.6)), 
+                url(Assets/Images/images.jfif);
+    background-size: cover;
+    background-position: center;
+}
+.footer-brand {
+    font-weight: 600;
+    font-size: 1.8rem;
+    letter-spacing: 2px;
+    background: linear-gradient(125deg, rgb(92, 208, 253), rgb(43, 223, 43));
+    background-clip: text;
+    color: transparent;
+}
+.footer-links li {
+    margin-bottom: 12px;
+}
+.footer-links a {
+    color: rgba(255, 255, 255, 0.7);
+    text-decoration: none;
+    font-weight: 500;
+    transition: 0.4s;
+    display: inline-block;
+}
+.footer-links a:hover {
+    color: blue;
+}
+.social-links a {
+    display: inline-block;
+    width: 40px;
+    color: white;
+    text-align: center;
+    margin-right: 10px;
+    transition: 0.4s;
+}
+.social-links a:hover {
+    color: blue;
+    transform: translateY(-5px);
+}
+.contact-info i {
+    color: rgb(43, 223, 43);
+}
+
+/* Product Section */
+
+.product-card {
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    transition: 0.4s ease-in-out;
+    height: 100%;
+}
+.product-card:hover {
+    transform: translateY(-10px);
+}
+.product-card h5 {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+.product-card p {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+.product-img-box {
+    position: relative;
+    background: rgba(255, 255, 255, 0.05);
+    height: 220px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 20px 20px 0 0;
+    overflow: hidden;
+}
+.product-img-box img {
+    max-width: 80%;
+    transition: 0.5s;
+}
+.product-card:hover .product-img-box img {
+    transform: scale(1.1);
+}
+.price-tag {
+    font-size: 1.3rem;
+    font-weight: 700;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: rgb(92, 208, 253);
+}
+.btn-buy {
+    background: transparent;
+    border: 1px solid;
+    color: rgb(43, 223, 43);
+    font-weight: 600;
+    transition: 0.3s;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+.btn-buy:hover {
+    background: rgb(43, 223, 43);
+    color: black;
+}
+
+   </style>
+
+</head>
+<body>
+    
+    <!-- NavBar Section -->
+
+     <section class="nav-sec">
+           <nav class="navbar navbar-expand-lg bg-body-tertiary">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="#">Aqua-Agro</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item">
+          <a class="nav-link" href="index.html">Home</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="product.html">Products</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="about.html#vid-sec">Services</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="about.html">About</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="about.html#cont">Contact Us</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="login.html"><i class="bi bi-person"></i></a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#"><i class="bi bi-cart2"></i></a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+     </section>
+
+     <!-- Product Section -->
+
+     <section class="inventory-sec py-5">
+    <div class="container">
+        <h3 class="text-center display-5 mb-5" style="color: white;">Our Products</h3>
+        <div class="row g-4">
+            
+            <div class="col-lg-4 col-md-6" data-aos="fade-up">
+                <div class="product-card">
+                    <div class="product-img-box">
+                        <img src="Assets/Images/1.Inline drip.jpg" alt="Drip Pipe">
+                    </div>
+                    <div class="p-4">
+                        <h5 class="fw-bold">Inline Drip Pipe</h5>
+                        <p class="small text-white-50">16mm thickness, UV resistant for long farm life.</p>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span class="price-tag">₹1,499</span>
+                            <button class="btn btn-sm btn-buy px-3">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="100">
+                <div class="product-card">
+                    <div class="product-img-box">
+                        <img src="Assets/Images/2.Impact Sprinkler.jpg" alt="Impact Sprinkler">
+                    </div>
+                    <div class="p-4">
+                        <h5 class="fw-bold">Impact Sprinkler</h5>
+                        <p class="small text-white-50">High-pressure 360° rotation for large fields.</p>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span class="price-tag">₹850</span>
+                            <button class="btn btn-sm btn-buy px-3">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200">
+                <div class="product-card">
+                    <div class="product-img-box">
+                        <img src="Assets/Images/3.IOT.jpg" alt="Smart Controller">
+                    </div>
+                    <div class="p-4">
+                        <h5 class="fw-bold">IoT Smart Hub</h5>
+                        <p class="small text-white-50">Mobile app based irrigation scheduling system.</p>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span class="price-tag">₹4,200</span>
+                            <button class="btn btn-sm btn-buy px-3">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6" data-aos="fade-up">
+                <div class="product-card">
+                    <div class="product-img-box">
+                        <img src="Assets/Images/4.Moisturesensor.jpg" alt="Soil Sensor">
+                    </div>
+                    <div class="p-4">
+                        <h5 class="fw-bold">Moisture Sensor</h5>
+                        <p class="small text-white-50">Real-time soil health monitoring probe.</p>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span class="price-tag">₹650</span>
+                            <button class="btn btn-sm btn-buy px-3">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="100">
+                <div class="product-card">
+                    <div class="product-img-box">
+                        <img src="Assets/Images/5.Venturi.jpg" alt="Venturi Injector">
+                    </div>
+                    <div class="p-4">
+                        <h5 class="fw-bold">Venturi Injector</h5>
+                        <p class="small text-white-50">Easy fertilizer mixing with water flow.</p>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span class="price-tag">₹1,100</span>
+                            <button class="btn btn-sm btn-buy px-3">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200">
+                <div class="product-card">
+                    <div class="product-img-box">
+                        <img src="Assets/Images/6.Mainline.jpg" alt="Disc Filter">
+                    </div>
+                    <div class="p-4">
+                        <h5 class="fw-bold">Mainline Disc Filter</h5>
+                        <p class="small text-white-50">Prevents clogging in drip systems effectively.</p>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span class="price-tag">₹2,800</span>
+                            <button class="btn btn-sm btn-buy px-3">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+   
+
+     <!-- Footer Section -->
+
+     <footer class="footer-sec pt-5 mt-5">
+    <div class="container">
+        <div class="row g-4">
+            
+            <div class="col-md-4" data-aos="fade-up">
+                <h4 class="footer-brand mb-4">Aqua-Agro</h4>
+                <p class="text-white-50">Leading the way in smart irrigation technology. <br> We provide sustainable and efficient water solutions for modern agriculture.</p>
+                <div class="social-links mt-4">
+                    <a href="#"><i class="bi bi-facebook"></i></a>
+                    <a href="#"><i class="bi bi-instagram"></i></a>
+                    <a href="#"><i class="bi bi-twitter-x"></i></a>
+                    <a href="#"><i class="bi bi-whatsapp"></i></a>
+                </div>
+            </div>
+
+            <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+                <h5 class="fw-bold mb-4 text-white">Quick Links</h5>
+                <ul class="list-unstyled footer-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="product.html">Our Systems</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                </ul>
+            </div>
+
+            <div class="col-md-4" data-aos="fade-up" data-aos-delay="400">
+                <h5 class="fw-bold mb-4 text-white">Contact Us</h5>
+                <ul class="list-unstyled contact-info text-white-50">
+                    <li class="mb-3"><i class="bi bi-geo-alt-fill me-3"></i> Agriculture , Green City, TN</li>
+                    <li class="mb-3"><i class="bi bi-telephone-fill me-3"></i> +91 98765 43210</li>
+                    <li class="mb-3"><i class="bi bi-envelope-fill me-3"></i> support@aquaagro.com</li>
+                </ul>
+            </div>
+
+        </div>
+
+        <hr class="mt-5 mb-4 border-secondary">
+        
+        <div class="row pb-4">
+            <div class="col-md-12 text-center">
+                <p class="mb-0 text-white-50 small">© 2026 Aqua-Agro Irrigation Systems. All Rights Reserved.</p>
+            </div>
+        </div>
+    </div>
+</footer>
+
+  <!-- Script Section -->
+
+   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+   <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+   <script>
+       AOS.init({
+        duration :1200,
+        once :false,
+       });
+   </script>
+
+</body>
+</html>
